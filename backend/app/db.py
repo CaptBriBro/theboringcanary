@@ -1,0 +1,14 @@
+from sqlalchemy import create_engine, event
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from .config import settings
+engine = create_engine(settings.database_url, pool_pre_ping=True, connect_args={'check_same_thread':False} if settings.database_url.startswith('sqlite') else {})
+if settings.database_url.startswith('sqlite'):
+    @event.listens_for(engine,'connect')
+    def configure(conn, _):
+        conn.execute('PRAGMA foreign_keys=ON')
+        conn.execute('PRAGMA busy_timeout=10000')
+class Base(DeclarativeBase): pass
+Session = sessionmaker(engine, expire_on_commit=False)
+def db():
+    with Session() as session:
+        yield session

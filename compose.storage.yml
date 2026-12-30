@@ -1,0 +1,16 @@
+# Optional development-only MinIO service; choose a trusted pinned image yourself.
+# Set MINIO_IMAGE, MINIO_ROOT_USER and MINIO_ROOT_PASSWORD before starting.
+services:
+  minio:
+    image: ${MINIO_IMAGE:?Set a pinned MinIO container image}
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set a development access key}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set a strong development password}
+    ports:
+      - '127.0.0.1:9000:9000'
+      - '127.0.0.1:9001:9001'
+    volumes:
+      - canary_media:/data
+volumes:
+  canary_media:

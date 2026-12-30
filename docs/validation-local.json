@@ -1,0 +1,93 @@
+{
+  "version": "0.14",
+  "generated_utc": "2026-12-09T19:29:14.880854+00:00",
+  "production_approved": false,
+  "scope": "Local checks only; skipped service tests do not imply readiness",
+  "checks": [
+    {
+      "check": "Backend local regression",
+      "status": "pass",
+      "returncode": 0,
+      "detail": "..................................ss.................................... [ 57%]\n.....................................................                    [100%]\n123 passed, 2 skipped in 7.34s"
+    },
+    {
+      "check": "Backend HTTP integration",
+      "status": "blocked",
+      "detail": "Missing: eth_account, web3"
+    },
+    {
+      "check": "Frontend test:mail",
+      "status": "pass",
+      "returncode": 0,
+      "detail": "  duration_ms: 0.594523\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 115.684548"
+    },
+    {
+      "check": "Frontend test:growth",
+      "status": "pass",
+      "returncode": 0,
+      "detail": "  duration_ms: 0.188954\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 136.737131"
+    },
+    {
+      "check": "Frontend test:finance",
+      "status": "pass",
+      "returncode": 0,
+      "detail": "  duration_ms: 1.211679\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 203.444492"
+    },
+    {
+      "check": "SvelteKit check",
+      "status": "blocked",
+      "detail": "Local npm dependencies unavailable"
+    },
+    {
+      "check": "SvelteKit build",
+      "status": "blocked",
+      "detail": "Local npm dependencies unavailable"
+    },
+    {
+      "check": "Offline design lab browser flows",
+      "status": "pass",
+      "returncode": 0,
+      "detail": "............                                                             [100%]\n12 passed in 13.47s"
+    },
+    {
+      "check": "Playwright application end-to-end",
+      "status": "blocked",
+      "detail": "Separate staging or human review required; not run by this local validator"
+    },
+    {
+      "check": "PostgreSQL and Redis integration",
+      "status": "blocked",
+      "detail": "Separate staging or human review required; not run by this local validator"
+    },
+    {
+      "check": "MetaMask browser flow",
+      "status": "blocked",
+      "detail": "Separate staging or human review required; not run by this local validator"
+    },
+    {
+      "check": "Base Sepolia payment and refund",
+      "status": "blocked",
+      "detail": "Separate staging or human review required; not run by this local validator"
+    },
+    {
+      "check": "OpenAI usage and cost reconciliation",
+      "status": "blocked",
+      "detail": "Separate staging or human review required; not run by this local validator"
+    },
+    {
+      "check": "S3/MinIO and backup restore",
+      "status": "blocked",
+      "detail": "Separate staging or human review required; not run by this local validator"
+    },
+    {
+      "check": "Independent security and crypto audit",
+      "status": "blocked",
+      "detail": "Separate staging or human review required; not run by this local validator"
+    },
+    {
+      "check": "Legal and tax approval",
+      "status": "blocked",
+      "detail": "Separate staging or human review required; not run by this local validator"
+    }
+  ]
+}

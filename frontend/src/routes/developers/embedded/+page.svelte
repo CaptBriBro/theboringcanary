@@ -1,0 +1,17 @@
+<script lang="ts">
+ import {embedTarget} from '$lib/integrations/embedded';
+ import type {PageData} from './$types';
+ export let data:PageData;
+ let mode='wallet',recipient='',integration='',workspace='',owner='',theme='yellow',side='right',label='Message us',accent='#ffe000',status='';
+ function targetParams(mode:string,recipient:string,integration:string,workspace:string,owner:string):Record<string,string>{return mode==='wallet'?{to:recipient}:mode==='partner'?{integration}:mode==='business'?{workspace,owner}:{};}
+ $: params=new URLSearchParams(targetParams(mode,recipient,integration,workspace,owner));
+ $: target=embedTarget(params);
+ $: publicParams=new URLSearchParams({...Object.fromEntries(params),theme,label,accent});
+ const safe=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+ $: attrs=mode==='wallet'?` data-recipient="${safe(recipient)}"`:mode==='partner'?` data-integration="${safe(integration)}"`:mode==='business'?` data-workspace="${safe(workspace)}" data-owner="${safe(owner)}"`:'';
+ $: snippet=target?`<div data-canary-embedded${attrs} data-theme="${theme}" data-side="${side}" data-label="${safe(label)}" data-accent="${safe(accent)}"></div>\n<script defer src="${data.origin}/sdk/v3/canary-embedded.js"><`+'/script>':'';
+ async function copy(){try{await navigator.clipboard.writeText(snippet);status='Copied.'}catch{status='Copy manually.'}}
+</script>
+<svelte:head><title>Canary Embedded | theboringcanary</title></svelte:head>
+<section class="launch-hero"><p class="eyebrow">DEVELOPERS / SDK V3</p><h1>Your site. A Canary panel.</h1><p>Customize a public embedded panel. Secure messages and MetaMask login always open on the official domain.</p><a href="/developers">Back to developers ↗</a></section>
+<div class="experience-layout"><section class="panel"><h2>Configure</h2><label>Destination<select bind:value={mode}><option value="wallet">Wallet</option><option value="inbox">Personal inbox</option><option value="partner">Registered integration</option><option value="business">Business inbox (experimental)</option></select></label>{#if mode==='wallet'}<label>Recipient wallet<input bind:value={recipient}/></label>{:else if mode==='partner'}<label>Integration ID<input bind:value={integration}/></label>{:else if mode==='business'}<label>Workspace ID<input bind:value={workspace}/></label><label>Owner wallet<input bind:value={owner}/></label>{/if}<label>Label<input bind:value={label} maxlength="48"/></label><label>Theme<select bind:value={theme}><option value="yellow">Light</option><option value="dark">Dark</option></select></label><label>Accent<input type="color" bind:value={accent}/></label><label>Position<select bind:value={side}><option value="right">Right</option><option value="left">Left</option></select></label><p class="muted">The panel contains no authenticated content. Branding does not certify the recipient or partner origin.</p></section><section class="panel"><h2>Live public preview.</h2>{#if target}<iframe title="Public panel preview" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" src={'/embed/panel?'+publicParams.toString()} style="width:100%;height:400px;border:1px solid #111"></iframe><pre class="integration-code">{snippet}</pre><button onclick={copy}>Copy code ↗</button>{:else}<p>Enter a valid destination.</p>{/if}{#if status}<p role="status">{status}</p>{/if}</section></div>

@@ -1,0 +1,2 @@
+import {error} from '@sveltejs/kit';import {backendUrl,publicUrl} from '$lib/server/public-site';import type {PageServerLoad} from './$types';
+export const load:PageServerLoad=async({fetch,url,setHeaders})=>{setHeaders({'cache-control':'no-store'});const r=await fetch(backendUrl('/wall'));if(!r.ok)error(503,'Wall temporarily unavailable');const ref=url.searchParams.get('ref');return {tiles:await r.json(),canonical:publicUrl('/wall'),ref:ref&&/^[a-zA-Z0-9_-]{1,64}$/.test(ref)?ref:null}};

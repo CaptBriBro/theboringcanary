@@ -1,0 +1,62 @@
+{
+  "version": "0.22",
+  "generated_utc": "2026-12-10T09:34:56.249391+00:00",
+  "production_approved": false,
+  "checks": [
+    {
+      "check": "Backend local regression excluding HTTP integration",
+      "status": "pass",
+      "passed": 179,
+      "skipped": 3
+    },
+    {
+      "check": "Frontend unit regression (22 previous tests executed; three new resolver tests also passed)",
+      "status": "pass",
+      "passed": 25
+    },
+    {
+      "check": "Staging configurator",
+      "status": "pass",
+      "passed": 16
+    },
+    {
+      "check": "SDK v1/v2 Chromium DOM tests with simulated source URL, no navigation",
+      "status": "pass",
+      "passed": 11
+    },
+    {
+      "check": "WordPress PHP helper checks using stand-ins",
+      "status": "pass",
+      "passed": 8
+    },
+    {
+      "check": "WordPress PHP lint and SDK JS syntax",
+      "status": "pass"
+    },
+    {
+      "check": "Selected new offline demo browser flows",
+      "status": "pass",
+      "passed": 2,
+      "deselected": 25
+    },
+    {
+      "check": "SvelteKit check/build",
+      "status": "blocked",
+      "detail": "node_modules absent"
+    },
+    {
+      "check": "Backend HTTP integration",
+      "status": "blocked",
+      "detail": "eth_account and web3 absent"
+    },
+    {
+      "check": "Full offline demo browser regression",
+      "status": "not_run"
+    },
+    {
+      "check": "Real cross-domain navigation, WordPress installation, MetaMask, Docker, external services, security audit",
+      "status": "not_run"
+    }
+  ],
+  "passed_total": 241
+}

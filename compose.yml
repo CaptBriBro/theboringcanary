@@ -1,0 +1,106 @@
+name: theboringcanary
+x-backend: &backend
+  image: canary-backend:local
+  build:
+    context: ./backend
+    args: {REQUIRE_LOCKS: "1"}
+  env_file: ./deploy/backend.env
+  environment:
+    ENVIRONMENT: production
+    APP_ORIGIN: ${SITE_ORIGIN:?Set SITE_ORIGIN}
+    STORAGE_LOCAL_DIR: /media
+  volumes: [media:/media]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  init: true
+  networks: [data, egress]
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: canary
+      POSTGRES_USER: canary
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: [db:/var/lib/postgresql/data]
+    networks: [data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U canary -d canary']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: [redis-server, --save, '', --appendonly, 'no', --maxmemory, 128mb, --maxmemory-policy, noeviction]
+    networks: [data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  migrate:
+    <<: *backend
+    command: [python, -m, app.deploy]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: 'no'
+  backend:
+    <<: *backend
+    command: [uvicorn, app.main:app, --host, 0.0.0.0, --port, '8000', --no-access-log, --no-server-header, --proxy-headers, --forwarded-allow-ips, '172.29.81.2', --limit-concurrency, '100', --timeout-keep-alive, '5']
+    networks: [data, egress, edge]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  worker:
+    <<: *backend
+    command: [python, -m, app.worker]
+    stop_grace_period: 4m
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
+  frontend:
+    build:
+      context: ./frontend
+      args: {REQUIRE_LOCKS: "1"}
+    environment:
+      ORIGIN: ${SITE_ORIGIN:?Set SITE_ORIGIN}
+      PUBLIC_SITE_URL: ${SITE_ORIGIN:?Set SITE_ORIGIN}
+      INTERNAL_API_URL: http://backend:8000
+    networks: [edge]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    init: true
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      SITE_HOST: ${SITE_HOST:?Set SITE_HOST}
+    ports: ['80:80','443:443','443:443/udp']
+    volumes: [./deploy/Caddyfile:/etc/caddy/Caddyfile:ro,caddy_data:/data,caddy_config:/config]
+    networks:
+      edge: {ipv4_address: 172.29.81.2}
+      ingress: {}
+    depends_on: [frontend]
+    restart: unless-stopped
+networks:
+  data: {internal: true}
+  edge:
+    internal: true
+    ipam:
+      config: [{subnet: 172.29.81.0/24}]
+  egress: {}
+  ingress: {}
+volumes:
+  db: {}
+  media: {}
+  caddy_data: {}
+  caddy_config: {}

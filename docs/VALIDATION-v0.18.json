@@ -1,0 +1,68 @@
+{
+  "version": "0.18",
+  "generated_utc": "2026-12-09T20:24:22.681971+00:00",
+  "production_approved": false,
+  "scope": "Local checks only; simulated smoke is not a real deployment",
+  "total_passed": 179,
+  "checks": [
+    {
+      "check": "Staging operator CLI unit tests",
+      "status": "pass",
+      "passed": 16,
+      "detail": "Configuration creation, unsafe flags, no overwrite, environment syntax, simulated HTTP smoke."
+    },
+    {
+      "check": "Backend local regression",
+      "status": "pass",
+      "passed": 149,
+      "skipped": 3,
+      "detail": "test_api.py excluded; includes two worker heartbeat tests."
+    },
+    {
+      "check": "Frontend unit tests",
+      "status": "pass",
+      "passed": 14,
+      "detail": "Mail 3; growth 3; finance 4; offline WebCrypto/Python 4."
+    },
+    {
+      "check": "Staging configuration initialization and doctor",
+      "status": "pass",
+      "detail": "Seven configuration checks passed on generated disposable configuration; Docker checks separately blocked."
+    },
+    {
+      "check": "Static staging Compose YAML",
+      "status": "pass",
+      "detail": "YAML parsed; proxy loopback only; hardcoded test chain and live flag off. Not a Compose engine validation."
+    },
+    {
+      "check": "Docker staging / Compose / TLS smoke / worker probe",
+      "status": "blocked",
+      "detail": "Docker CLI and engine unavailable."
+    },
+    {
+      "check": "Full local validator and demo browser regression",
+      "status": "blocked",
+      "detail": "Combined validator timed out before producing a report; demo suite not counted in this release."
+    },
+    {
+      "check": "HTTP integration / real wallet signature",
+      "status": "blocked",
+      "detail": "eth_account and web3 missing."
+    },
+    {
+      "check": "SvelteKit check and build / real Playwright",
+      "status": "blocked",
+      "detail": "npm dependencies absent."
+    },
+    {
+      "check": "PostgreSQL and Redis integration",
+      "status": "blocked",
+      "detail": "No services; opt-in tests skipped."
+    },
+    {
+      "check": "Base Sepolia / OpenAI / S3 / backup restore / independent audit",
+      "status": "blocked",
+      "detail": "No external integration or audit performed."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<script lang="ts">
+ import {recipientFrom} from '$lib/integrations/recipient';
+ import type {PageData} from './$types';
+ export let data:PageData;
+ let recipient='', mode='message', result='';
+ $: parsed=recipientFrom(mode==='message'?recipient:null);
+ $: valid=mode==='inbox'||!parsed.invalid;
+ $: url=data.origin+'/messenger'+(mode==='message'&&valid?'?to='+encodeURIComponent(parsed.recipient):'');
+ $: snippet=valid?`<a href="${url}" target="_blank" rel="noopener noreferrer">${mode==='message'?'Message us':'Open wallet inbox'}</a>`:'';
+ $: widget=valid?`<div data-canary-messenger${mode==='message'?' data-recipient="'+parsed.recipient+'"':''}>\n  ${snippet}\n</div>\n<script defer src="${data.origin}/sdk/v1/canary-messenger.js"><`+'/script>':'';
+ async function copy(value:string){try{await navigator.clipboard.writeText(value);result='Copied.'}catch{result='Copy the code manually.'}}
+</script>
+<svelte:head><title>Integrate Canary Messenger | theboringcanary</title><meta name="description" content="Add wallet-to-wallet messaging to your website with a link or a lightweight widget."/></svelte:head>
+<div class="launch-hero"><p class="eyebrow">DEVELOPERS / SDK V1</p><h1>Put a canary on your site.</h1><p>Add private wallet messaging to your website with a link or a lightweight JavaScript launcher. No API key, no server integration.</p><a class="cta" href="/developers/connect">Manage registered integrations ↗</a> <a class="cta" href="/developers/embedded">Embedded panel SDK v3 ↗</a> <a class="cta" href="/business">Team workspaces ↗</a></div>
+<div class="experience-layout"><section class="panel"><h2>Configure</h2><label>Widget mode<select bind:value={mode}><option value="message">Message a wallet</option><option value="inbox">Open wallet inbox</option></select></label>{#if mode==='message'}<label>Public recipient wallet<input bind:value={recipient} placeholder="0x…" autocomplete="off"/></label>{#if !valid}<p class="muted">Enter a non-zero EVM address.</p>{/if}{/if}<p>Messenger opens in a separate tab on this domain. The host site never receives the wallet session or message contents through the SDK.</p>{#if valid}<a class="cta" href={url} target="_blank" rel="noopener noreferrer">{mode==='message'?'Message this wallet':'Open wallet inbox'} ↗</a>{/if}</section><section class="panel"><h2>Copy & paste.</h2><h3>01 / HTML link</h3><pre class="integration-code">{snippet||'Enter a valid recipient first.'}</pre><button class="secondary" disabled={!valid} onclick={()=>copy(snippet)}>Copy HTML</button><h3>02 / JavaScript widget</h3><pre class="integration-code">{widget||'Enter a valid recipient first.'}</pre><button disabled={!valid} onclick={()=>copy(widget)}>Copy widget code</button>{#if result}<p role="status">{result}</p>{/if}<p class="muted">Load only the official SDK over HTTPS. If your website has a content security policy, allow the SDK origin in script-src; its inline styles may be blocked by strict style policies. The ordinary link remains a simple alternative.</p></section></div>

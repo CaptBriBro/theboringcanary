@@ -1,0 +1,37 @@
+{
+  "name": "theboringcanary",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test:mail": "node --experimental-strip-types --test tests/mail-codec.test.mjs",
+    "test:growth": "node --experimental-strip-types --test tests/growth.test.mjs",
+    "test:e2e": "playwright test",
+    "test:finance": "node --experimental-strip-types --test tests/finance.test.mjs",
+    "test:offline": "node --experimental-strip-types --test tests/offline-crypto.test.mjs",
+    "test:experience": "node --experimental-strip-types --test tests/experience.test.mjs",
+    "test:wall": "node --experimental-strip-types --test tests/wall-explore.test.mjs",
+    "test:integrations": "node --experimental-strip-types --test tests/integrations.test.mjs",
+    "test:business-mail": "node --experimental-strip-types --test tests/secure-business.test.mjs",
+    "test:embedded": "node --experimental-strip-types --test tests/embedded.test.mjs",
+    "test:services": "node --experimental-strip-types --test tests/services.test.mjs",
+    "test:unit": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@sveltejs/kit": "^2.20.0",
+    "@sveltejs/adapter-node": "^5.2.0",
+    "svelte": "^5.20.0",
+    "vite": "^6.2.0",
+    "@sveltejs/vite-plugin-svelte": "^5.0.0",
+    "ethers": "^6.13.0",
+    "tweetnacl": "^1.0.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "svelte-check": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@playwright/test": "^1.51.0"
+  }
+}

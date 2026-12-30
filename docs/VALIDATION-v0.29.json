@@ -1,0 +1,74 @@
+{
+  "version": "0.29",
+  "generated_utc": "2026-12-10T18:05:24.239900+00:00",
+  "production_approved": false,
+  "scope": "Local tests; not a deployment approval",
+  "tests_passed": 300,
+  "checks": [
+    {
+      "check": "Backend local regression excluding HTTP integration",
+      "status": "partial",
+      "passed": 216,
+      "skipped": 3,
+      "detail": "216 passed, 3 skipped in 15.77s"
+    },
+    {
+      "check": "Frontend unit (Node all suites)",
+      "status": "pass",
+      "passed": 38
+    },
+    {
+      "check": "Staging, release validator and recovery unit tests",
+      "status": "pass",
+      "passed": 42,
+      "detail": "Includes 17 recovery tests; Docker commands mocked"
+    },
+    {
+      "check": "Selected offline Chromium demo tests",
+      "status": "partial",
+      "passed": 4,
+      "deselected": 38,
+      "detail": "Wallet security and service directory"
+    },
+    {
+      "check": "Backup shell syntax and Compose/workflow YAML parsing",
+      "status": "pass",
+      "detail": "Syntax only; no Docker execution"
+    },
+    {
+      "check": "Backend HTTP integration",
+      "status": "blocked",
+      "detail": "eth_account and web3 not installed; new HTTP test added but not run"
+    },
+    {
+      "check": "Dependency lock resolution",
+      "status": "blocked",
+      "detail": "npm resolution attempt timed out without producing package-lock.json; Python lock not generated; production fresh builds gated"
+    },
+    {
+      "check": "SvelteKit typecheck and build",
+      "status": "blocked",
+      "detail": "Local npm dependencies unavailable"
+    },
+    {
+      "check": "Docker staging / live PostgreSQL backup and isolated restore rehearsal",
+      "status": "blocked",
+      "detail": "Docker unavailable; local archive tests and mocked commands only"
+    },
+    {
+      "check": "Full Chromium demo regression and SDK browser suites",
+      "status": "not_run",
+      "detail": "Selected 4 tests only"
+    },
+    {
+      "check": "MetaMask, PostgreSQL, Redis, Base Sepolia, OpenAI and S3 integration",
+      "status": "blocked",
+      "detail": "Separate staging required"
+    },
+    {
+      "check": "Load test, monitoring, independent security audit and legal review",
+      "status": "not_run",
+      "detail": "No production environment or independent review"
+    }
+  ]
+}

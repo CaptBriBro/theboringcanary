@@ -1,0 +1,36 @@
+{
+  "version": "0.24",
+  "production_approved": false,
+  "generated_utc": "2026-12-10T11:50:24.726425+00:00",
+  "checks": [
+    {
+      "name": "Backend selected regression",
+      "passed": 193,
+      "skipped": 3,
+      "log": "canary-v024-backend.log"
+    },
+    {
+      "name": "Frontend unit",
+      "passed": 25,
+      "log": "canary-v024-frontend.log"
+    },
+    {
+      "name": "Staging configurator",
+      "passed": 16,
+      "log": "canary-v024-staging.log"
+    },
+    {
+      "name": "Selected Chromium demo business tests",
+      "passed": 2,
+      "log": "canary-v024-browser.log"
+    }
+  ],
+  "total_passed": 236,
+  "blocked": [
+    "SvelteKit build and typecheck: npm dependencies absent",
+    "HTTP integration: eth_account and web3 absent",
+    "Live Docker, PostgreSQL, Redis, MetaMask, testnet and provider checks",
+    "Independent security and crypto audit"
+  ],
+  "note": "Backend business tests rerun after final transaction cleanup (7 passed); not counted twice. Demo tests are not application end-to-end."
+}

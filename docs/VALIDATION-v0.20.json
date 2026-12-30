@@ -1,0 +1,49 @@
+{
+  "version": "0.20",
+  "generated_utc": "2026-12-09T22:56:53.656909+00:00",
+  "production_approved": false,
+  "checks": [
+    {
+      "check": "Backend local regression excluding HTTP integration",
+      "status": "pass",
+      "passed": 161,
+      "skipped": 3
+    },
+    {
+      "check": "Frontend unit tests",
+      "status": "pass",
+      "passed": 20
+    },
+    {
+      "check": "Staging configurator",
+      "status": "pass",
+      "passed": 16
+    },
+    {
+      "check": "Selected Chromium demo flows",
+      "status": "pass",
+      "passed": 7,
+      "deselected": 16
+    },
+    {
+      "check": "SvelteKit check/build",
+      "status": "blocked",
+      "detail": "node_modules absent"
+    },
+    {
+      "check": "Backend HTTP integration",
+      "status": "blocked",
+      "detail": "eth_account and web3 absent"
+    },
+    {
+      "check": "Full Chromium demo regression",
+      "status": "not_run",
+      "detail": "Only seven selected tests counted"
+    },
+    {
+      "check": "Docker, real PostgreSQL/Redis, MetaMask, testnet, OpenAI, S3, full E2E, audit",
+      "status": "not_run"
+    }
+  ],
+  "passed_total": 204
+}

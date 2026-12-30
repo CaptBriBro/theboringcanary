@@ -1,0 +1,20 @@
+{$SITE_HOST} {
+    header {
+        -Server
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        Strict-Transport-Security "max-age=31536000"
+    }
+    @private_pages not path /embed/panel
+    header @private_pages X-Frame-Options DENY
+    handle_path /api/* {
+        request_body { 
+            max_size 64KB
+        }
+        reverse_proxy backend:8000
+    }
+    handle {
+        reverse_proxy frontend:3000
+    }
+}

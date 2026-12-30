@@ -1,0 +1,10 @@
+<script>
+import {env as publicEnv} from '$env/dynamic/public';
+import Connect from '$lib/components/Connect.svelte';import WalletSwitchNotice from '$lib/components/WalletSwitchNotice.svelte';import CanaryMark from '$lib/components/CanaryMark.svelte';import {session} from '$lib/api';import {page} from '$app/stores';import '../style.css';let {children}= $props();
+import {primaryLinks as links} from '$lib/experience/services';
+</script>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="brand" href={$page.url.pathname==='/it'||$page.url.pathname.startsWith('/it/')?'/it':'/en'}><CanaryMark/>theboringcanary.</a>{#if $page.url.pathname!=='/messenger'}<nav class="site-nav" aria-label="Main navigation">{#each links as [path,label]}<a href={path} aria-current={$page.url.pathname===path?'page':undefined}>{label}</a>{/each}{#if $session?.admin}<a href="/admin" aria-current={$page.url.pathname==='/admin'?'page':undefined}>Admin</a>{/if}</nav>{:else}<nav class="site-nav" aria-label="Messenger navigation"><a href="/inbox">Full inbox</a><a href="/help">Help</a></nav>{/if}<div class="wallet-nav"><Connect/></div></header>
+<WalletSwitchNotice/>
+{#if publicEnv.PUBLIC_CANARY_STAGING==='true'}<div class="staging-strip" role="note">STAGING / TEST WALLETS ONLY — No mainnet payments</div>{/if}
+<main id="main-content">{#key $session?.token ?? null}{@render children()}{/key}</main><footer><div><a class="brand" href={$page.url.pathname==='/it'||$page.url.pathname.startsWith('/it/')?'/it':'/en'}>theboringcanary.</a><span>Communicate privately. Create publicly.</span></div><div class="row"><a href="/inbox">Inbox</a><a href="/services">All services</a><a href="/help">Help</a><a href="/developers">Developers</a><a href="/plans">Plans</a><a href="/community">Community</a><a href="/wall">Million Canary Wall</a><a href="/history">Wall history</a><a href="/content-policy">Content safety</a><a href="/en" hreflang="en">EN</a><a href="/it" hreflang="it">IT</a></div></footer>

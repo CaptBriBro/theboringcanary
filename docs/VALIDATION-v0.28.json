@@ -1,0 +1,89 @@
+{
+  "version": "0.28",
+  "production_approved": false,
+  "scope": "Completed local suites and isolated browser/PHP checks; not deployed",
+  "tests_passed": 300,
+  "checks": [
+    {
+      "check": "Backend local regression excluding HTTP integration",
+      "status": "partial",
+      "passed": 210,
+      "skipped": 3,
+      "detail": "210 passed, 3 skipped in 23.17s"
+    },
+    {
+      "check": "Frontend Node all unit suites",
+      "status": "pass",
+      "passed": 35
+    },
+    {
+      "check": "Staging and release validator tests",
+      "status": "pass",
+      "passed": 25
+    },
+    {
+      "check": "Framework URL helper",
+      "status": "pass",
+      "passed": 4
+    },
+    {
+      "check": "WordPress PHP isolated helpers",
+      "status": "pass",
+      "passed": 8
+    },
+    {
+      "check": "WordPress PHP syntax",
+      "status": "pass"
+    },
+    {
+      "check": "All three SDK browser suites",
+      "status": "partial",
+      "passed": 16,
+      "skipped": 1,
+      "detail": "Cross-origin navigation blocked by browser policy"
+    },
+    {
+      "check": "New offline service directory tests",
+      "status": "partial",
+      "passed": 2,
+      "deselected": 38
+    },
+    {
+      "check": "Historical offline demo regression",
+      "status": "blocked",
+      "detail": "First batch of ten timed out; no completed summary counted. Remaining batches not run."
+    },
+    {
+      "check": "SvelteKit typecheck",
+      "status": "blocked",
+      "detail": "svelte-kit: not found"
+    },
+    {
+      "check": "SvelteKit build",
+      "status": "not run",
+      "detail": "Local npm dependencies unavailable"
+    },
+    {
+      "check": "Backend HTTP integration",
+      "status": "blocked",
+      "detail": "eth_account and web3 missing"
+    },
+    {
+      "check": "Docker staging HTTPS, PostgreSQL, Redis, live SDK and WordPress integration",
+      "status": "blocked",
+      "detail": "Docker and service dependencies unavailable"
+    },
+    {
+      "check": "MetaMask, Base Sepolia, AI, S3 backup, audit and legal review",
+      "status": "not run"
+    }
+  ],
+  "notes": [
+    "No completed count from timed-out suites.",
+    "No authenticated iframe, push notifications or full white label.",
+    "No npm lockfile; dependency audit and reproducible builds pending.",
+    "Both experimental mail modes and live payments disabled by default.",
+    "Screenshots show simulated demo, not actual SvelteKit."
+  ],
+  "source_files": 313
+}

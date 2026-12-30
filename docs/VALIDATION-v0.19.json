@@ -1,0 +1,62 @@
+{
+  "version": "0.19",
+  "generated_utc": "2026-12-09T22:34:31.253363+00:00",
+  "production_approved": false,
+  "scope": "Local checks; no deployment or real payments",
+  "total_passed": 191,
+  "checks": [
+    {
+      "check": "Backend local regression",
+      "status": "pass",
+      "passed": 155,
+      "skipped": 3,
+      "detail": "Excludes tests/test_api.py; six new activity tests, including verified refunds and wallet isolation."
+    },
+    {
+      "check": "Frontend unit tests",
+      "status": "pass",
+      "passed": 17,
+      "detail": "14 existing plus three experience logic tests; not compiled Svelte."
+    },
+    {
+      "check": "Staging CLI tests",
+      "status": "pass",
+      "passed": 16
+    },
+    {
+      "check": "New demo Chromium flows",
+      "status": "pass",
+      "passed": 3,
+      "detail": "Targeted -k launch: guide, simulated activity and mobile help. 17 deselected."
+    },
+    {
+      "check": "Full demo Chromium regression",
+      "status": "blocked",
+      "detail": "Timed out after 28 seconds, no complete summary. No partial results counted."
+    },
+    {
+      "check": "Python syntax parse",
+      "status": "pass"
+    },
+    {
+      "check": "HTTP tests and wallet signatures",
+      "status": "blocked",
+      "detail": "Missing dependencies: eth_account, web3. Added HTTP private-scope test not executed."
+    },
+    {
+      "check": "SvelteKit check/build and real Playwright",
+      "status": "blocked",
+      "detail": "Local node_modules not installed; no full frontend build."
+    },
+    {
+      "check": "Docker staging and external services",
+      "status": "blocked",
+      "detail": "Docker CLI unavailable; PostgreSQL, Redis, Base Sepolia, MetaMask, OpenAI, S3 and backup restore not validated."
+    },
+    {
+      "check": "Independent audit and legal approval",
+      "status": "blocked",
+      "detail": "Not performed."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": "0.25",
+  "production_approved": false,
+  "generated_utc": "2026-12-10T12:15:57.936240+00:00",
+  "checks": [
+    {
+      "name": "Backend selected regression",
+      "passed": 203,
+      "skipped": 3,
+      "log": "canary-v025-backend.log"
+    },
+    {
+      "name": "Existing frontend unit suite",
+      "passed": 25,
+      "log": "canary-v025-frontend.log"
+    },
+    {
+      "name": "Staging configurator",
+      "passed": 16,
+      "log": "canary-v025-staging.log"
+    },
+    {
+      "name": "New SaaS browser demo tests",
+      "passed": 3,
+      "log": "canary-v025-browser.log"
+    }
+  ],
+  "total_passed": 247,
+  "blocked": [
+    "SvelteKit check: svelte-kit not installed",
+    "HTTP integration: excluded; dependencies absent",
+    "Docker, PostgreSQL, Redis, live MetaMask, Base Sepolia and provider checks",
+    "Independent security and crypto audit"
+  ],
+  "note": "Synthetic payment evidence in service tests; not live blockchain checks. Browser tests apply to the standalone demo only. Quotas restrict new sites and invitations, not existing access. All payment and new limit flags default off."
+}

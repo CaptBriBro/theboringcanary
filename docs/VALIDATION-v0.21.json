@@ -1,0 +1,59 @@
+{
+  "version": "0.21",
+  "generated_utc": "2026-12-10T07:48:00.189582+00:00",
+  "production_approved": false,
+  "checks": [
+    {
+      "check": "Backend local regression excluding HTTP integration",
+      "status": "pass",
+      "passed": 166,
+      "skipped": 3
+    },
+    {
+      "check": "Frontend unit tests",
+      "status": "pass",
+      "passed": 22
+    },
+    {
+      "check": "Staging configurator",
+      "status": "pass",
+      "passed": 16
+    },
+    {
+      "check": "Widget DOM tests in Chromium (simulated script source, no navigation)",
+      "status": "pass",
+      "passed": 5
+    },
+    {
+      "check": "Selected offline demo browser flows",
+      "status": "pass",
+      "passed": 9,
+      "deselected": 16
+    },
+    {
+      "check": "SvelteKit check/build",
+      "status": "blocked",
+      "detail": "svelte-kit and vite absent (node_modules absent)"
+    },
+    {
+      "check": "Backend HTTP integration",
+      "status": "blocked",
+      "detail": "eth_account and web3 absent"
+    },
+    {
+      "check": "Actual cross-origin browser navigation",
+      "status": "blocked",
+      "detail": "Chromium returned ERR_BLOCKED_BY_ADMINISTRATOR for localhost and intercepted HTTPS origins; DOM-only tests substituted."
+    },
+    {
+      "check": "Full demo browser regression",
+      "status": "not_run",
+      "detail": "Only nine selected tests counted."
+    },
+    {
+      "check": "Docker, real MetaMask, PostgreSQL/Redis, testnet, OpenAI, S3, full application E2E and independent audit",
+      "status": "not_run"
+    }
+  ],
+  "passed_total": 218
+}

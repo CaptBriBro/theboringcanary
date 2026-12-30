@@ -1,0 +1,58 @@
+{
+  "version": "0.23",
+  "generated_utc": "2026-12-10T11:29:21.746075+00:00",
+  "production_approved": false,
+  "passed_total": 235,
+  "checks": [
+    {
+      "check": "Backend local regression excluding HTTP integration",
+      "status": "pass",
+      "passed": 186,
+      "skipped": 3
+    },
+    {
+      "check": "Frontend unit regression",
+      "status": "pass",
+      "passed": 25
+    },
+    {
+      "check": "Staging configurator",
+      "status": "pass",
+      "passed": 16
+    },
+    {
+      "check": "Framework launcher URL helper",
+      "status": "pass",
+      "passed": 4
+    },
+    {
+      "check": "Selected offline demo Chromium flows",
+      "status": "pass",
+      "passed": 4,
+      "deselected": 25
+    },
+    {
+      "check": "SvelteKit check/build",
+      "status": "blocked",
+      "detail": "npm run check: svelte-kit not found; node_modules unavailable"
+    },
+    {
+      "check": "HTTP integration / real signatures",
+      "status": "blocked",
+      "detail": "eth_account and web3 unavailable"
+    },
+    {
+      "check": "Framework wrapper compilation",
+      "status": "not_run",
+      "detail": "Framework dependencies unavailable; helper only tested"
+    },
+    {
+      "check": "Full offline demo browser regression / widget and WordPress regression",
+      "status": "not_run"
+    },
+    {
+      "check": "Docker, real MetaMask, PostgreSQL, Redis, Base Sepolia, cross-domain integration, audit",
+      "status": "not_run"
+    }
+  ]
+}

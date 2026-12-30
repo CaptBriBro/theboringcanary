@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {budgetUnits,findArt,canvasPoint} from '../src/lib/wall/explore.ts';
+test('budget exact atomic units and input bounds',()=>{assert.equal(budgetUnits('4.99'),4990000);assert.equal(budgetUnits('0.000001'),1);for(const x of ['0','-1','1e3','1.0000001','1000001','foo'])assert.equal(budgetUnits(x),null)});
+test('search paid public artwork titles and wallets only',()=>{const a={id:'a',title:'Canary',owner:'0xAAAA',x:0,y:0,w:10,h:10},b={...a,id:'b',title:'Draft'};const tiles=[{status:'paid',artworks:[a]},{status:'reserved',artworks:[b]}];assert.deepEqual(findArt(tiles,'CANARY'),[a]);assert.deepEqual(findArt(tiles,'0xaaaa'),[a]);assert.deepEqual(findArt(tiles,'Draft'),[]);assert.deepEqual(findArt(tiles,' '),[])});
+test('zoom-independent coordinate conversion and boundaries',()=>{assert.deepEqual(canvasPoint(450,850,1000,1000,20,20),{x:450,y:850});assert.deepEqual(canvasPoint(900,1700,2000,2000,20,20),{x:450,y:850});assert.deepEqual(canvasPoint(999,999,1000,1000,100,100),{x:900,y:900});assert.equal(canvasPoint(0,0,0,0,10,10),null);assert.equal(canvasPoint(0,0,100,100,15,20),null)});
